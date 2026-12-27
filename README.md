@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-  <img alt="Jahnvvi Jha — Software Engineer · Backend, Full-Stack & Applied AI" src="./assets/banner-dark.svg" width="100%" />
+  <img alt="Jahnvvi Jha — Software Engineer · Backend, Systems & Cloud-Native" src="./assets/banner-dark.svg" width="100%" />
 </picture>
 
 <p>
@@ -19,19 +19,9 @@
 
 ### About
 
-Final-year **Computer Science Engineering** undergraduate at **Chandigarh University (2023–2027)** and former **R&D Intern at DRDO–ADRDE**, targeting **SDE, Backend, Full-Stack, and Applied AI Engineering** roles at product companies, SaaS teams, and technology startups.
+Final-year **Computer Science Engineering** undergraduate and former **R&D Intern at DRDO–ADRDE**, targeting **SDE, Backend, Full-Stack, and Applied AI** roles at product companies, SaaS teams, and startups.
 
-I focus on building secure, readable software — from HTTP-only cookie authentication and atomic token rotation to modular REST APIs, automated testing, and real-time computer vision pipelines. My long-term direction is **scalable backend architecture, distributed systems, system design, cloud-native engineering, and applied AI (LLMs, RAG & AI agents)**.
-
----
-
-### Experience & Education
-
-| Role & Period | Verified Highlights |
-| :--- | :--- |
-| **R&D Intern · DRDO – ADRDE**<br/><sub>Agra, India · Jun 2026 – Aug 2026</sub> | Built a real-time computer vision height-estimation pipeline in **Python & OpenCV** using **AprilTag 36h11**, camera intrinsic calibration, 6-DOF pose estimation (`solvePnP`), and ray-plane intersection. Designed a **multithreaded architecture** decoupling camera I/O, processing, and GUI rendering, with a **5-sample moving-average filter** and **10 Hz** automated data logging. |
-| **AI & ML Trainee · Edunet Foundation**<br/><sub>Microsoft & AICTE · Apr 2025 – May 2025</sub> | Completed foundational training in applied AI and machine learning covering data preprocessing, model development, and cloud AI concepts. |
-| **B.E. Computer Science Engineering**<br/><sub>Chandigarh University · 2023 – 2027</sub> | Final-year undergraduate focusing on software engineering, backend systems, core CS fundamentals, and applied AI. |
+My primary direction is **backend engineering, distributed systems, system design, and cloud-native software**, complemented by full-stack development and modern AI engineering — building secure APIs, reliable software, and well-tested applications.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/section-divider-dark.svg" />
@@ -60,7 +50,7 @@ I focus on building secure, readable software — from HTTP-only cookie authenti
 - **Reliability & Performance:** Single-flight Axios refresh interceptor coordinating concurrent `401` refreshes within a tab, per-task optimistic Kanban rollback, and route-level lazy code splitting (`−24.8%` raw / `−20.2%` gzip initial JS bundle in comparable local Vite builds).
 - **Verification & Stack:** **63 automated backend tests** (`node:test` + Supertest, 11 suites on an isolated test DB) · **32 OpenAPI 3.0.3 operations** · React 19, Vite 7, Tailwind CSS v4, Redux Toolkit, TanStack Query v5, Node.js 22+, Express 5, MongoDB/Mongoose 9.
 
-<sub><i>Note: Public demo runs on free tiers (Vercel Hobby, Render Free, MongoDB Atlas M0), so the first API request after inactivity may take ~30–60s to wake. Built in a separate workspace; conceptually inspired by Sheryians Cohort 3 TeamSync.</i></sub>
+*Demo note: Hosted on free tiers (Vercel Hobby, Render Free, MongoDB Atlas M0), so the first API request after inactivity may take ~30–60s to wake. Built in a separate workspace; conceptually inspired by Sheryians Cohort 3 TeamSync.*
 
 ### Selected Projects
 
@@ -82,7 +72,7 @@ I focus on building secure, readable software — from HTTP-only cookie authenti
   <tr>
     <td width="50%" valign="top">
       <h4><a href="https://github.com/JahnvviJha/practice-tracker">practice-tracker</a></h4>
-      <p><strong>Interview Prep Tracker</strong> — Single-page tracker for DSA, Git workflows, and technical topics with live completion metrics, multi-criteria filtering, inline validation, quick status cycling, LocalStorage persistence, and <strong>18 unit tests + 19 headless browser assertions</strong>.</p>
+      <p><strong>Interview Prep Tracker</strong> — Single-page tracker for DSA, Git workflows, and technical topics with live completion metrics, multi-criteria filtering, inline validation, quick status cycling, LocalStorage persistence, and <strong>18 logic checks + 19 headless browser assertions</strong>.</p>
       <p><code>React 19</code> · <code>Vite 8</code> · <code>LocalStorage</code> · <code>Puppeteer</code></p>
       <p><a href="https://practice-tracker-swart.vercel.app"><strong>Live Demo ↗</strong></a> &nbsp;·&nbsp; <a href="https://github.com/JahnvviJha/practice-tracker"><strong>Source ↗</strong></a></p>
     </td>
@@ -99,27 +89,43 @@ I focus on building secure, readable software — from HTTP-only cookie authenti
 
 ---
 
+### Experience & Education
+
+| Role & Period | Verified Highlights |
+| :--- | :--- |
+| **R&D Intern · DRDO – ADRDE**<br/>Agra, India · Jun 2026 – Aug 2026 | Built a real-time height-estimation pipeline in **Python & OpenCV** for a specific research task using **AprilTag 36h11**, camera intrinsic calibration, 6-DOF pose estimation (`solvePnP`), and ray-plane intersection. Designed a **multithreaded architecture** decoupling camera I/O, processing, and GUI rendering, with a **5-sample moving-average filter** and **10 Hz** automated data logging. |
+| **AI & ML Trainee · Edunet Foundation**<br/>Microsoft & AICTE · Apr 2025 – May 2025 | Completed foundational training in applied AI and machine learning covering data preprocessing, model development, and cloud AI concepts. |
+| **B.E. Computer Science Engineering**<br/>Chandigarh University · 2023 – 2027 | Final-year undergraduate focusing on software engineering, backend systems, core CS fundamentals, and applied AI. |
+
+---
+
 ### Technical Toolkit
 
-<sub><b>Demonstrated</b> technologies appear in shipped repositories or my DRDO–ADRDE internship. <b>Currently Learning</b> reflects active study areas, not production claims.</sub>
+**Demonstrated** — technologies used in shipped repositories or prior internship work.
 
-| Area | Demonstrated |
+| Area | Technologies |
 | :--- | :--- |
-| **Languages** | `JavaScript (ES6+)` · `Python` · `Java` · `HTML5` · `CSS3` |
+| **Languages & Web Fundamentals** | `JavaScript (ES6+)` · `Python` · `Java` · `HTML5` · `CSS3` |
 | **Backend & APIs** | `Node.js` · `Express 5` · `REST APIs` · `JWT & RBAC` · `OpenAPI / Swagger` · `Flask` |
-| **Data & Vision** | `MongoDB` · `Mongoose` · `OpenCV` · `NumPy` · `AprilTag / solvePnP` |
+| **Data & Prior Internship Tools** | `MongoDB` · `Mongoose` · `NumPy` · `OpenCV` · `AprilTag / solvePnP` |
 | **Frontend** | `React 19` · `Vite` · `Tailwind CSS v4` · `Redux Toolkit` · `TanStack Query` · `React Router` |
 | **Testing & Tooling** | `node:test` · `Supertest` · `Puppeteer Core` · `Git & GitHub` · `Postman` · `Vercel` · `Render` |
 
-**Currently Learning:** `PostgreSQL & SQL` · `Redis` · `TypeScript` · `Docker` · `System Design` · `LLM APIs & RAG` · `AI Agents & Evals` · `DSA (Java)`
+---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-divider-light.svg" />
-  <img alt="" src="./assets/section-divider-dark.svg" width="100%" />
-</picture>
+### Learning & Engineering Direction
 
-### Engineering Activity
+*Active study and planned learning — separate from the demonstrated skills above, not yet claimed as production experience.*
+
+- **Backend, Distributed Systems & Cloud-Native:** `PostgreSQL & SQL` (relational modeling, ACID transactions, indexing), `Redis` (caching & rate limiting), backend `TypeScript`, `Docker`, CI/CD automation, system design, and core CS / solo `DSA (Java)`.
+- **Applied AI & LLM Engineering:** Modern AI-powered software development via DataCamp's *Associate AI Engineer for Developers* track *(planned / early progress)* and self-study — covering `OpenAI API`, prompt engineering, `Hugging Face`, `embeddings` & vector databases (`Pinecone`), `RAG`, tool calling, `AI agents`, `LangChain`, `LangGraph`, `MCP`, AI evaluation, and deployment (`LLMOps`).
+
+---
+
+<details>
+<summary><strong>GitHub Activity Snapshot</strong> — auto-updated project metrics &amp; language distribution</summary>
+
+<br />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-card-dark.svg" />
@@ -127,28 +133,20 @@ I focus on building secure, readable software — from HTTP-only cookie authenti
   <img alt="GitHub project activity and language distribution" src="./assets/activity-card-dark.svg" width="100%" />
 </picture>
 
-<sub><i>Refreshed automatically via GitHub Actions from the GitHub GraphQL API when project metrics change. Forks, archived repositories, and the profile repository itself are excluded.</i></sub>
+*Refreshed automatically via GitHub Actions from the GitHub GraphQL API when project metrics change. Forks, archived repositories, and the profile repository itself are excluded.*
 
----
-
-### Engineering Direction
-
-- **Backend & Distributed Systems:** Relational modeling (PostgreSQL, ACID transactions, indexing), caching and rate limiting (Redis), observability, and clean API design.
-- **Cloud-Native Fundamentals:** Docker containerization, CI/CD automation, reliable deployments, and security hygiene.
-- **Applied AI Engineering:** Structured LLM outputs, retrieval-augmented generation (RAG), grounded citations, tool-calling agents, and practical evaluation.
-- **Core CS:** Consistent solo practice in Data Structures & Algorithms (Java), OS, DBMS, and Computer Networks.
+</details>
 
 ---
 
 ### Connect
 
-Open to **SDE, Backend, Full-Stack, and Applied AI Engineering** internships and full-time roles (2027 graduate · open to relocate across India or remote).
+Open to **SDE, Backend, Full-Stack, and Applied AI** internships and full-time roles (2027 graduate · open to relocate across India or remote).
 
 <p>
   <a href="https://www.linkedin.com/in/jahnvvijha/"><img src="https://img.shields.io/badge/LinkedIn-Connect-4F46E5?style=flat-square&logo=linkedin&logoColor=white" alt="Connect on LinkedIn" /></a>
   <a href="mailto:jahnvijha24@gmail.com"><img src="https://img.shields.io/badge/Email-jahnvijha24%40gmail.com-6366F1?style=flat-square&logo=gmail&logoColor=white" alt="Send Email" /></a>
   <a href="https://leetcode.com/u/JahnvviJha/"><img src="https://img.shields.io/badge/LeetCode-Profile-312E81?style=flat-square&logo=leetcode&logoColor=white" alt="LeetCode Profile" /></a>
-  <a href="https://github.com/JahnvviJha"><img src="https://img.shields.io/badge/GitHub-JahnvviJha-0F172A?style=flat-square&logo=github&logoColor=white" alt="GitHub Profile" /></a>
 </p>
 
 <picture>
