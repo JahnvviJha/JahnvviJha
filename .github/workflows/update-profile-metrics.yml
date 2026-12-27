@@ -1,0 +1,39 @@
+name: Update Profile Metrics
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate live GitHub metrics SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: JahnvviJha
+        run: python scripts/generate_metrics.py
+
+      - name: Commit updated assets if changed
+        run: |
+          if git diff --quiet assets/activity-card-dark.svg assets/activity-card-light.svg; then
+            echo "No metrics changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/activity-card-dark.svg assets/activity-card-light.svg
+          git commit -m "chore: refresh live GitHub profile metrics"
+          git push

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Jahnvvi Jha — Software Engineering, Backend Systems, Full-Stack and Applied AI">
+  <defs>
+    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#F1F5FD"/>
+      <stop offset="100%" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <radialGradient id="glow-indigo-l" cx="82%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#818CF8" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-lavender-l" cx="15%" cy="88%" r="44%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.15"/>
+    </linearGradient>
+    <pattern id="dot-grid-l" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#475569" fill-opacity="0.11"/>
+    </pattern>
+    <clipPath id="card-clip-l">
+      <rect x="0" y="0" width="1200" height="320" rx="16"/>
+    </clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .pulse {
+        animation: pulseGlow 3.2s ease-in-out infinite;
+      }
+      .float-slow {
+        animation: drift 6.5s ease-in-out infinite;
+      }
+      .scan-line {
+        animation: scanFade 5.5s ease-in-out infinite;
+      }
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+      }
+      @keyframes drift {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+      }
+      @keyframes scanFade {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 0.85; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse, .float-slow, .scan-line { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card-clip-l)">
+    <!-- Background -->
+    <rect width="1200" height="320" fill="url(#bg-light)"/>
+    <rect width="1200" height="320" fill="url(#dot-grid-l)"/>
+    <rect width="1200" height="320" fill="url(#glow-indigo-l)"/>
+    <rect width="1200" height="320" fill="url(#glow-lavender-l)"/>
+
+    <!-- Top accent bar -->
+    <rect x="0" y="0" width="1200" height="3.5" fill="url(#accent-line-l)"/>
+
+    <!-- Outer border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="15.5" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+    <!-- Subtle right-side system constellation -->
+    <g class="float-slow" opacity="0.96">
+      <circle cx="965" cy="162" r="142" fill="none" stroke="#4F46E5" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle cx="965" cy="162" r="98" fill="none" stroke="#7C3AED" stroke-opacity="0.20" stroke-width="1"/>
+      <circle cx="965" cy="162" r="52" fill="none" stroke="#6366F1" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 5"/>
+
+      <line x1="836" y1="108" x2="965" y2="64" stroke="#4F46E5" stroke-opacity="0.34" stroke-width="1.2"/>
+      <line x1="965" y1="64" x2="1086" y2="112" stroke="#6366F1" stroke-opacity="0.34" stroke-width="1.2"/>
+      <line x1="836" y1="108" x2="965" y2="162" stroke="#7C3AED" stroke-opacity="0.30" stroke-width="1.2"/>
+      <line x1="1086" y1="112" x2="965" y2="162" stroke="#6366F1" stroke-opacity="0.30" stroke-width="1.2"/>
+      <line x1="965" y1="162" x2="870" y2="236" stroke="#4F46E5" stroke-opacity="0.32" stroke-width="1.2"/>
+      <line x1="965" y1="162" x2="1074" y2="226" stroke="#7C3AED" stroke-opacity="0.32" stroke-width="1.2"/>
+      <line x1="870" y1="236" x2="1074" y2="226" stroke="#4F46E5" stroke-opacity="0.22" stroke-width="1"/>
+
+      <circle cx="965" cy="162" r="24" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.6"/>
+      <text x="965" y="166" text-anchor="middle" fill="#1E1B4B" font-size="11" font-weight="700" letter-spacing="1.2" class="mono">SYS</text>
+
+      <rect x="782" y="92" width="108" height="32" rx="8" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2"/>
+      <text x="836" y="112" text-anchor="middle" fill="#312E81" font-size="11" font-weight="600" letter-spacing="0.8" class="mono">BACKEND</text>
+
+      <rect x="915" y="48" width="100" height="32" rx="8" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.2"/>
+      <text x="965" y="68" text-anchor="middle" fill="#4C1D95" font-size="11" font-weight="600" letter-spacing="0.8" class="mono">APIs</text>
+
+      <rect x="1034" y="96" width="104" height="32" rx="8" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2"/>
+      <text x="1086" y="116" text-anchor="middle" fill="#312E81" font-size="11" font-weight="600" letter-spacing="0.8" class="mono">SECURITY</text>
+
+      <rect x="814" y="220" width="112" height="32" rx="8" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2"/>
+      <text x="870" y="240" text-anchor="middle" fill="#334155" font-size="11" font-weight="600" letter-spacing="0.8" class="mono">DATA</text>
+
+      <rect x="1018" y="210" width="112" height="32" rx="8" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.2"/>
+      <text x="1074" y="230" text-anchor="middle" fill="#5B21B6" font-size="11" font-weight="600" letter-spacing="0.8" class="mono">APPLIED AI</text>
+
+      <circle cx="888" cy="129" r="3" fill="#4F46E5" class="scan-line"/>
+      <circle cx="1028" cy="136" r="3" fill="#7C3AED" class="pulse"/>
+      <circle cx="916" cy="200" r="2.5" fill="#6366F1" class="pulse"/>
+    </g>
+
+    <!-- Left Editorial Content -->
+    <g transform="translate(64, 58)">
+      <rect x="0" y="0" width="256" height="28" rx="14" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2"/>
+      <circle cx="16" cy="14" r="4" fill="#6366F1" class="pulse"/>
+      <text x="29" y="18" fill="#3730A3" font-size="11.5" font-weight="600" letter-spacing="1.4" class="mono">EX-DRDO INTERN · CSE '27</text>
+
+      <text x="0" y="96" fill="#0F172A" font-size="60" font-weight="700" letter-spacing="-1.2" class="sans">Jahnvvi Jha</text>
+
+      <text x="2" y="132" fill="#4338CA" font-size="18.5" font-weight="600" letter-spacing="0.2" class="sans">Software Engineer  ·  Backend, Full-Stack &amp; Applied AI</text>
+
+      <text x="2" y="168" fill="#334155" font-size="14.5" font-weight="400" class="sans">Building secure APIs, reliable full-stack systems, and computer vision pipelines.</text>
+      <text x="2" y="190" fill="#64748B" font-size="13" font-weight="400" class="mono">Chandigarh University · Open to SDE / Backend / Full-Stack / Applied AI roles</text>
+
+      <rect x="2" y="213" width="208" height="2" rx="1" fill="url(#accent-line-l)"/>
+      <text x="224" y="218" fill="#475569" font-size="11" letter-spacing="1.2" class="mono">github.com/JahnvviJha</text>
+    </g>
+  </g>
+</svg>

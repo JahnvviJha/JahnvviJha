@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="CrewFlow Production Architecture">
+  <defs>
+    <linearGradient id="arch-bg-d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0F1F"/>
+      <stop offset="100%" stop-color="#111831"/>
+    </linearGradient>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="220" rx="14" fill="url(#arch-bg-d)" stroke="#334155" stroke-opacity="0.65" stroke-width="1.2"/>
+  <text x="32" y="34" fill="#A5B4FC" font-size="11" font-weight="600" letter-spacing="1.6" class="mono">CREWFLOW · PRODUCTION ARCHITECTURE</text>
+  <text x="1168" y="34" text-anchor="end" fill="#64748B" font-size="11" class="mono">32 OpenAPI ops · 63 backend tests</text>
+
+  <!-- Node 1: Client -->
+  <rect x="36" y="64" width="190" height="106" rx="10" fill="#0F172A" stroke="#6366F1" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="131" y="92" text-anchor="middle" fill="#818CF8" font-size="10" font-weight="600" letter-spacing="1" class="mono">FRONTEND · VERCEL</text>
+  <text x="131" y="116" text-anchor="middle" fill="#F1F5F9" font-size="14" font-weight="600" class="sans">React 19 + Vite 7</text>
+  <text x="131" y="137" text-anchor="middle" fill="#94A3B8" font-size="10.2" class="sans">Redux Toolkit · TanStack Query</text>
+  <text x="131" y="155" text-anchor="middle" fill="#64748B" font-size="10.5" class="mono">single-flight refresh</text>
+
+  <!-- Arrow 1 -->
+  <line x1="226" y1="117" x2="274" y2="117" stroke="#818CF8" stroke-width="1.5" marker-end="url(#arr-d)"/>
+  <text x="250" y="106" text-anchor="middle" fill="#94A3B8" font-size="9.5" class="mono">/api/*</text>
+
+  <!-- Node 2: API Edge -->
+  <rect x="280" y="64" width="206" height="106" rx="10" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="383" y="92" text-anchor="middle" fill="#A5B4FC" font-size="10" font-weight="600" letter-spacing="1" class="mono">EXPRESS 5 · RENDER</text>
+  <text x="383" y="116" text-anchor="middle" fill="#F1F5F9" font-size="14" font-weight="600" class="sans">Security &amp; Edge Layer</text>
+  <text x="383" y="137" text-anchor="middle" fill="#94A3B8" font-size="11" class="sans">Helmet · CORS · Origin Guard</text>
+  <text x="383" y="155" text-anchor="middle" fill="#64748B" font-size="10.5" class="mono">rate limit · trust proxy</text>
+
+  <!-- Arrow 2 -->
+  <line x1="486" y1="117" x2="534" y2="117" stroke="#818CF8" stroke-width="1.5" marker-end="url(#arr-d)"/>
+  <text x="510" y="106" text-anchor="middle" fill="#94A3B8" font-size="9.5" class="mono">cookie</text>
+
+  <!-- Node 3: Auth & RBAC -->
+  <rect x="540" y="64" width="212" height="106" rx="10" fill="#171B3A" stroke="#A78BFA" stroke-opacity="0.68" stroke-width="1.2"/>
+  <text x="646" y="92" text-anchor="middle" fill="#C4B5FD" font-size="10" font-weight="600" letter-spacing="1" class="mono">AUTH &amp; RBAC</text>
+  <text x="646" y="116" text-anchor="middle" fill="#F1F5F9" font-size="14" font-weight="600" class="sans">Session &amp; Policy Gate</text>
+  <text x="646" y="137" text-anchor="middle" fill="#CBD5E1" font-size="11" class="sans">Atomic SHA-256 rotation</text>
+  <text x="646" y="155" text-anchor="middle" fill="#A5B4FC" font-size="10.5" class="mono">tokenVersion · 403 demo</text>
+
+  <!-- Arrow 3 -->
+  <line x1="752" y1="117" x2="800" y2="117" stroke="#818CF8" stroke-width="1.5" marker-end="url(#arr-d)"/>
+  <text x="776" y="106" text-anchor="middle" fill="#94A3B8" font-size="9.5" class="mono">rules</text>
+
+  <!-- Node 4: Services -->
+  <rect x="806" y="64" width="168" height="106" rx="10" fill="#0F172A" stroke="#6366F1" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="890" y="92" text-anchor="middle" fill="#818CF8" font-size="10" font-weight="600" letter-spacing="1" class="mono">DOMAIN LAYER</text>
+  <text x="890" y="116" text-anchor="middle" fill="#F1F5F9" font-size="14" font-weight="600" class="sans">Services &amp; Docs</text>
+  <text x="890" y="137" text-anchor="middle" fill="#94A3B8" font-size="11" class="sans">Validators · Activity</text>
+  <text x="890" y="155" text-anchor="middle" fill="#64748B" font-size="10.5" class="mono">/api/docs Swagger UI</text>
+
+  <!-- Arrow 4 -->
+  <line x1="974" y1="117" x2="1014" y2="117" stroke="#818CF8" stroke-width="1.5" marker-end="url(#arr-d)"/>
+
+  <!-- Node 5: MongoDB -->
+  <rect x="1020" y="64" width="144" height="106" rx="10" fill="#0F172A" stroke="#A78BFA" stroke-opacity="0.58" stroke-width="1.2"/>
+  <text x="1092" y="92" text-anchor="middle" fill="#C4B5FD" font-size="10" font-weight="600" letter-spacing="1" class="mono">PERSISTENCE</text>
+  <text x="1092" y="116" text-anchor="middle" fill="#F1F5F9" font-size="14" font-weight="600" class="sans">MongoDB Atlas</text>
+  <text x="1092" y="137" text-anchor="middle" fill="#94A3B8" font-size="11" class="sans">Mongoose 9 models</text>
+  <text x="1092" y="155" text-anchor="middle" fill="#64748B" font-size="10.5" class="mono">5 collections</text>
+
+  <!-- Footer caption -->
+  <text x="36" y="196" fill="#64748B" font-size="10.5" class="mono">First-party HTTP-only cookies via Vercel /api rewrite  ·  Read-only public demo mode (30m access-only JWT, zero DB writes on login)</text>
+</svg>

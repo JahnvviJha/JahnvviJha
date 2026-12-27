@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 264" width="1200" height="264" role="img" aria-label="GitHub engineering activity and language distribution for JahnvviJha">
+  <defs>
+    <linearGradient id="act-bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <clipPath id="lang-bar-light">
+      <rect x="626" y="102" width="540" height="14" rx="7"/>
+    </clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="264" rx="14" fill="url(#act-bg-light)" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="34" y="34" fill="#4338CA" font-size="11" font-weight="600" letter-spacing="1.6" class="mono">GITHUB SNAPSHOT · LIVE METRICS</text>
+  <text x="1166" y="34" text-anchor="end" fill="#64748B" font-size="10.5" class="mono">@JahnvviJha · updated 2026-12-27</text>
+
+  <!-- Stat tiles -->
+  <g transform="translate(34, 54)"><rect width="128" height="84" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/><text x="14" y="24" fill="#64748B" font-size="9.5" font-weight="600" letter-spacing="0.9" class="mono">CONTRIBUTIONS</text><text x="14" y="56" fill="#0F172A" font-size="28" font-weight="700" class="sans">68</text><text x="14" y="73" fill="#475569" font-size="10" class="sans">past 12 months</text></g><g transform="translate(174, 54)"><rect width="128" height="84" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/><text x="14" y="24" fill="#64748B" font-size="9.5" font-weight="600" letter-spacing="0.9" class="mono">COMMITS</text><text x="14" y="56" fill="#0F172A" font-size="28" font-weight="700" class="sans">48</text><text x="14" y="73" fill="#475569" font-size="10" class="sans">default branches</text></g><g transform="translate(314, 54)"><rect width="128" height="84" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/><text x="14" y="24" fill="#64748B" font-size="9.5" font-weight="600" letter-spacing="0.9" class="mono">PUBLIC REPOS</text><text x="14" y="56" fill="#0F172A" font-size="28" font-weight="700" class="sans">31</text><text x="14" y="73" fill="#475569" font-size="10" class="sans">20 created (1y)</text></g><g transform="translate(454, 54)"><rect width="128" height="84" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/><text x="14" y="24" fill="#64748B" font-size="9.5" font-weight="600" letter-spacing="0.9" class="mono">ACTIVE DAYS</text><text x="14" y="56" fill="#0F172A" font-size="28" font-weight="700" class="sans">21</text><text x="14" y="73" fill="#475569" font-size="10" class="sans">coding days (1y)</text></g>
+
+  <!-- 20-week activity spark chart -->
+  <rect x="34" y="152" width="548" height="90" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="48" y="170" fill="#64748B" font-size="9.5" font-weight="600" letter-spacing="0.9" class="mono">20-WEEK CONTRIBUTION CADENCE</text>
+  <text x="568" y="170" text-anchor="end" fill="#64748B" font-size="9.5" class="mono">peak 12/wk</text>
+  <rect x="48.0" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="74.4" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="100.8" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="127.2" y="182" width="21" height="48" rx="3.5" fill="#7C3AED"><title>12 contributions</title></rect><rect x="153.6" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="180.0" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="206.4" y="218" width="21" height="12" rx="3.5" fill="#818CF8"><title>3 contributions</title></rect><rect x="232.8" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="259.2" y="210" width="21" height="20" rx="3.5" fill="#4F46E5"><title>5 contributions</title></rect><rect x="285.6" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="312.0" y="210" width="21" height="20" rx="3.5" fill="#4F46E5"><title>5 contributions</title></rect><rect x="338.4" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="364.8" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="391.2" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="417.6" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="444.0" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="470.4" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="496.8" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="523.2" y="225" width="21" height="5" rx="3.5" fill="#E2E8F0"><title>0 contributions</title></rect><rect x="549.6" y="194" width="21" height="36" rx="3.5" fill="#7C3AED"><title>9 contributions</title></rect>
+
+  <!-- Right panel: Languages -->
+  <rect x="602" y="54" width="564" height="188" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="626" y="82" fill="#64748B" font-size="10" font-weight="600" letter-spacing="1.1" class="mono">PUBLIC REPOSITORY LANGUAGES (BY BYTE WEIGHT)</text>
+  <rect x="626" y="102" width="540" height="14" rx="7" fill="#E2E8F0"/>
+  <g clip-path="url(#lang-bar-light)">
+    <rect x="626.0" y="102" width="291.1" height="14" fill="#4F46E5"/><rect x="917.1" y="102" width="79.9" height="14" fill="#7C3AED"/><rect x="997.0" y="102" width="77.8" height="14" fill="#DB2777"/><rect x="1074.7" y="102" width="54.0" height="14" fill="#9333EA"/><rect x="1128.7" y="102" width="32.4" height="14" fill="#0284C7"/><rect x="1161.1" y="102" width="4.9" height="14" fill="#64748B"/>
+  </g>
+  <g transform="translate(626, 144)"><circle cx="5" cy="-4" r="4.5" fill="#4F46E5"/><text x="16" y="0" fill="#0F172A" font-size="12.5" font-weight="600" class="sans">JavaScript</text><text x="242" y="0" text-anchor="end" fill="#475569" font-size="11.5" class="mono">53.9%</text></g><g transform="translate(891, 144)"><circle cx="5" cy="-4" r="4.5" fill="#7C3AED"/><text x="16" y="0" fill="#0F172A" font-size="12.5" font-weight="600" class="sans">TypeScript</text><text x="242" y="0" text-anchor="end" fill="#475569" font-size="11.5" class="mono">14.8%</text></g><g transform="translate(626, 173)"><circle cx="5" cy="-4" r="4.5" fill="#DB2777"/><text x="16" y="0" fill="#0F172A" font-size="12.5" font-weight="600" class="sans">HTML</text><text x="242" y="0" text-anchor="end" fill="#475569" font-size="11.5" class="mono">14.4%</text></g><g transform="translate(891, 173)"><circle cx="5" cy="-4" r="4.5" fill="#9333EA"/><text x="16" y="0" fill="#0F172A" font-size="12.5" font-weight="600" class="sans">CSS</text><text x="242" y="0" text-anchor="end" fill="#475569" font-size="11.5" class="mono">10.0%</text></g><g transform="translate(626, 202)"><circle cx="5" cy="-4" r="4.5" fill="#0284C7"/><text x="16" y="0" fill="#0F172A" font-size="12.5" font-weight="600" class="sans">Python</text><text x="242" y="0" text-anchor="end" fill="#475569" font-size="11.5" class="mono">6.0%</text></g><g transform="translate(891, 202)"><circle cx="5" cy="-4" r="4.5" fill="#64748B"/><text x="16" y="0" fill="#0F172A" font-size="12.5" font-weight="600" class="sans">Other</text><text x="242" y="0" text-anchor="end" fill="#475569" font-size="11.5" class="mono">0.9%</text></g>
+  <text x="626" y="228" fill="#64748B" font-size="10" class="mono">Computed directly via GitHub GraphQL API · excludes forks &amp; profile repo</text>
+</svg>
