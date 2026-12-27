@@ -68,5 +68,5 @@
   <text x="1092" y="155" text-anchor="middle" fill="#64748B" font-size="10.5" class="mono">5 collections</text>
 
   <!-- Footer caption -->
-  <text x="36" y="196" fill="#64748B" font-size="10.5" class="mono">First-party HTTP-only cookies via Vercel /api rewrite  ·  Read-only public demo mode (30m access-only JWT, zero DB writes on login)</text>
+  <text x="36" y="196" fill="#64748B" font-size="10.5" class="mono">First-party HTTP-only cookies via Vercel /api rewrite  ·  Read-only public demo mode (30m access-only JWT, no DB writes on login)</text>
 </svg>

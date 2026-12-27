@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -26,14 +26,14 @@ jobs:
           GH_USERNAME: JahnvviJha
         run: python scripts/generate_metrics.py
 
-      - name: Commit updated assets if changed
+      - name: Commit updated assets if metrics changed
         run: |
           if git diff --quiet assets/activity-card-dark.svg assets/activity-card-light.svg; then
-            echo "No metrics changes detected."
+            echo "No meaningful metrics changes detected; skipping commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/activity-card-dark.svg assets/activity-card-light.svg
-          git commit -m "chore: refresh live GitHub profile metrics"
+          git commit -m "chore: refresh project engineering metrics"
           git push

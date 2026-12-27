@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
 """Generate dark & light GitHub engineering snapshot SVGs from the live GitHub API.
 
-Uses only the Python standard library so CI stays fast and dependency-free.
+- Uses only the Python standard library so CI stays fast and dependency-free.
+- Excludes forks, archived repositories, AND the special profile README repository
+  (including both manual profile commits and automated bot refreshes) so displayed
+  metrics represent actual project engineering activity.
+- Stores a canonical metrics hash inside each SVG and skips rewriting when no
+  underlying metric changed, preventing unnecessary date-only daily commits.
 """
 
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import json
 import os
 import pathlib
+import re
 import sys
 import urllib.request
 
@@ -41,17 +48,46 @@ LANG_COLORS_LIGHT = {
 QUERY = """
 query($login: String!) {
   user(login: $login) {
+    id
     contributionsCollection {
       totalCommitContributions
       totalPullRequestContributions
       totalIssueContributions
       totalRepositoryContributions
+      commitContributionsByRepository(maxRepositories: 100) {
+        repository {
+          name
+          isFork
+          owner { login }
+        }
+        contributions {
+          totalCount
+        }
+      }
       contributionCalendar {
         totalContributions
         weeks {
           contributionDays {
             date
             contributionCount
+          }
+        }
+      }
+    }
+    profileRepo: repository(name: $login) {
+      createdAt
+      defaultBranchRef {
+        target {
+          ... on Commit {
+            history(first: 100) {
+              nodes {
+                committedDate
+                author {
+                  user { id login }
+                  name
+                }
+              }
+            }
           }
         }
       }
@@ -74,6 +110,8 @@ query($login: String!) {
 }
 """
 
+HASH_RE = re.compile(r"<!--\s*metrics-hash:([0-9a-f]{64})\s*-->")
+
 
 def fetch_github_data(token: str) -> dict:
     payload = json.dumps({"query": QUERY, "variables": {"login": USERNAME}}).encode("utf-8")
@@ -95,16 +133,18 @@ def fetch_github_data(token: str) -> dict:
 
 
 def compute_metrics(user: dict) -> dict:
+    user_id = user.get("id")
     cc = user["contributionsCollection"]
     cal = cc["contributionCalendar"]
     repos = user["repositories"]
     lang_bytes: dict[str, int] = {}
 
+    project_repo_count = 0
     for node in repos["nodes"]:
-        if node.get("isArchived"):
-            continue
-        # Exclude the profile README repository from code language stats
         if node["name"].lower() == USERNAME.lower():
+            continue
+        project_repo_count += 1
+        if node.get("isArchived"):
             continue
         for edge in node["languages"]["edges"]:
             name = edge["node"]["name"]
@@ -123,27 +163,88 @@ def compute_metrics(user: dict) -> dict:
             {"name": "Other", "bytes": other_bytes, "pct": round(100.0 * other_bytes / total_bytes, 1)}
         )
 
-    # Last 20 weeks aggregated by week for a crisp spark-bar strip
-    weeks = cal["weeks"][-20:]
-    weekly_totals = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in weeks]
-    active_days = sum(
-        1 for w in cal["weeks"] for d in w["contributionDays"] if d["contributionCount"] > 0
-    )
+    # Identify commits and repo creation on the special profile README repository
+    # so neither manual README edits nor bot commits inflate activity counts.
+    profile_repo_commits = 0
+    for entry in cc.get("commitContributionsByRepository", []):
+        repo_meta = entry["repository"]
+        if (
+            repo_meta["name"].lower() == USERNAME.lower()
+            and repo_meta["owner"]["login"].lower() == USERNAME.lower()
+        ):
+            profile_repo_commits += int(entry["contributions"]["totalCount"])
+
+    daily_subtract: dict[str, int] = {}
+    profile_repo = user.get("profileRepo")
+    profile_repo_created_in_window = 0
+    all_calendar_days = {
+        d["date"] for w in cal["weeks"] for d in w["contributionDays"]
+    }
+
+    if profile_repo:
+        created_date = (profile_repo.get("createdAt") or "")[:10]
+        if created_date in all_calendar_days:
+            profile_repo_created_in_window = 1
+            daily_subtract[created_date] = daily_subtract.get(created_date, 0) + 1
+
+        target = (profile_repo.get("defaultBranchRef") or {}).get("target") or {}
+        history = (target.get("history") or {}).get("nodes") or []
+        for commit in history:
+            author = commit.get("author") or {}
+            author_user = author.get("user") or {}
+            is_owner = (
+                (user_id and author_user.get("id") == user_id)
+                or (author_user.get("login") or "").lower() == USERNAME.lower()
+            )
+            if is_owner:
+                cdate = (commit.get("committedDate") or "")[:10]
+                if cdate in all_calendar_days:
+                    daily_subtract[cdate] = daily_subtract.get(cdate, 0) + 1
+
+    # Recompute adjusted daily/weekly counts strictly excluding profile repo activity
+    adjusted_weeks = []
+    adjusted_total = 0
+    adjusted_active_days = 0
+    for w in cal["weeks"]:
+        w_total = 0
+        for d in w["contributionDays"]:
+            raw_cnt = int(d["contributionCount"])
+            adj_cnt = max(0, raw_cnt - daily_subtract.get(d["date"], 0))
+            w_total += adj_cnt
+            adjusted_total += adj_cnt
+            if adj_cnt > 0:
+                adjusted_active_days += 1
+        adjusted_weeks.append(w_total)
+
+    weekly_totals = adjusted_weeks[-20:]
+    adjusted_commits = max(0, int(cc["totalCommitContributions"]) - profile_repo_commits)
+    adjusted_repos_created = max(0, int(cc["totalRepositoryContributions"]) - profile_repo_created_in_window)
 
     return {
-        "total_contributions": int(cal["totalContributions"]),
-        "commits": int(cc["totalCommitContributions"]),
-        "repos_created": int(cc["totalRepositoryContributions"]),
+        "total_contributions": adjusted_total,
+        "commits": adjusted_commits,
+        "repos_created": adjusted_repos_created,
         "prs": int(cc["totalPullRequestContributions"]),
-        "public_repos": int(repos["totalCount"]),
-        "active_days": int(active_days),
+        "public_repos": project_repo_count,
+        "active_days": adjusted_active_days,
         "weekly_totals": weekly_totals,
         "top_langs": top_langs,
-        "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
     }
 
 
-def render_svg(metrics: dict, theme: str) -> str:
+def metrics_hash(metrics: dict) -> str:
+    canonical = json.dumps(metrics, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def existing_hash(path: pathlib.Path) -> str | None:
+    if not path.exists():
+        return None
+    m = HASH_RE.search(path.read_text(encoding="utf-8"))
+    return m.group(1) if m else None
+
+
+def render_svg(metrics: dict, theme: str, updated_utc: str, digest: str) -> str:
     if theme == "dark":
         bg1, bg2 = "#0A0F1F", "#111831"
         border = "#334155"
@@ -177,11 +278,10 @@ def render_svg(metrics: dict, theme: str) -> str:
         bar_lo = "#818CF8"
         colors = LANG_COLORS_LIGHT
 
-    # Metric tiles (left half)
     tiles = [
-        ("CONTRIBUTIONS", str(metrics["total_contributions"]), "past 12 months"),
+        ("CONTRIBUTIONS", str(metrics["total_contributions"]), "project repos (1y)"),
         ("COMMITS", str(metrics["commits"]), "default branches"),
-        ("PUBLIC REPOS", str(metrics["public_repos"]), f"{metrics['repos_created']} created (1y)"),
+        ("PROJECT REPOS", str(metrics["public_repos"]), f"{metrics['repos_created']} created (1y)"),
         ("ACTIVE DAYS", str(metrics["active_days"]), "coding days (1y)"),
     ]
     tile_svgs = []
@@ -190,13 +290,12 @@ def render_svg(metrics: dict, theme: str) -> str:
         tile_svgs.append(
             f'<g transform="translate({x}, 54)">'
             f'<rect width="128" height="84" rx="10" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>'
-            f'<text x="14" y="24" fill="{subtle}" font-size="9.5" font-weight="600" letter-spacing="0.9" class="mono">{html.escape(label)}</text>'
+            f'<text x="14" y="24" fill="{subtle}" font-size="9.5" font-weight="600" letter-spacing="0.85" class="mono">{html.escape(label)}</text>'
             f'<text x="14" y="56" fill="{value_col}" font-size="28" font-weight="700" class="sans">{html.escape(val)}</text>'
             f'<text x="14" y="73" fill="{muted}" font-size="10" class="sans">{html.escape(sub)}</text>'
             f'</g>'
         )
 
-    # 20-week activity spark-bars (bottom-left)
     weekly = metrics["weekly_totals"]
     max_w = max(weekly) if weekly else 1
     max_w = max(max_w, 1)
@@ -220,7 +319,6 @@ def render_svg(metrics: dict, theme: str) -> str:
             f'<title>{count} contributions</title></rect>'
         )
 
-    # Language distribution stacked bar + legend (right half)
     lang_x = 626
     lang_w = 540
     seg_x = float(lang_x)
@@ -252,7 +350,8 @@ def render_svg(metrics: dict, theme: str) -> str:
         )
 
     clip_id = f"lang-bar-{theme}"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 264" width="1200" height="264" role="img" aria-label="GitHub engineering activity and language distribution for {html.escape(USERNAME)}">
+    return f"""<!-- metrics-hash:{digest} -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 264" width="1200" height="264" role="img" aria-label="GitHub engineering activity and language distribution for {html.escape(USERNAME)}">
   <defs>
     <linearGradient id="act-bg-{theme}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{bg1}"/>
@@ -270,15 +369,15 @@ def render_svg(metrics: dict, theme: str) -> str:
   <rect width="1200" height="264" rx="14" fill="url(#act-bg-{theme})" stroke="{border}" stroke-width="1.2"/>
 
   <!-- Header -->
-  <text x="34" y="34" fill="{eyebrow}" font-size="11" font-weight="600" letter-spacing="1.6" class="mono">GITHUB SNAPSHOT · LIVE METRICS</text>
-  <text x="1166" y="34" text-anchor="end" fill="{subtle}" font-size="10.5" class="mono">@{html.escape(USERNAME)} · updated {metrics['updated_utc']}</text>
+  <text x="34" y="34" fill="{eyebrow}" font-size="11" font-weight="600" letter-spacing="1.6" class="mono">GITHUB SNAPSHOT · PROJECT ACTIVITY</text>
+  <text x="1166" y="34" text-anchor="end" fill="{subtle}" font-size="10.5" class="mono">@{html.escape(USERNAME)} · last change {updated_utc}</text>
 
   <!-- Stat tiles -->
   {''.join(tile_svgs)}
 
   <!-- 20-week activity spark chart -->
   <rect x="34" y="152" width="548" height="90" rx="10" fill="{card_bg}" stroke="{card_border}" stroke-width="1"/>
-  <text x="48" y="170" fill="{subtle}" font-size="9.5" font-weight="600" letter-spacing="0.9" class="mono">20-WEEK CONTRIBUTION CADENCE</text>
+  <text x="48" y="170" fill="{subtle}" font-size="9.5" font-weight="600" letter-spacing="0.9" class="mono">20-WEEK PROJECT CADENCE</text>
   <text x="568" y="170" text-anchor="end" fill="{subtle}" font-size="9.5" class="mono">peak {max_w}/wk</text>
   {''.join(bar_svgs)}
 
@@ -290,7 +389,7 @@ def render_svg(metrics: dict, theme: str) -> str:
     {''.join(seg_svgs)}
   </g>
   {''.join(legend_svgs)}
-  <text x="{lang_x}" y="228" fill="{subtle}" font-size="10" class="mono">Computed directly via GitHub GraphQL API · excludes forks &amp; profile repo</text>
+  <text x="{lang_x}" y="228" fill="{subtle}" font-size="10" class="mono">GitHub GraphQL API · excludes forks, archived &amp; profile repo</text>
 </svg>
 """
 
@@ -303,12 +402,19 @@ def main() -> int:
 
     user = fetch_github_data(token)
     metrics = compute_metrics(user)
+    digest = metrics_hash(metrics)
     ASSETS.mkdir(parents=True, exist_ok=True)
 
-    for theme in ("dark", "light"):
-        out = ASSETS / f"activity-card-{theme}.svg"
-        out.write_text(render_svg(metrics, theme), encoding="utf-8")
-        print(f"Wrote {out}")
+    dark_path = ASSETS / "activity-card-dark.svg"
+    light_path = ASSETS / "activity-card-light.svg"
+    if existing_hash(dark_path) == digest and existing_hash(light_path) == digest:
+        print(f"Metrics unchanged (hash={digest[:12]}). Skipping SVG rewrite.")
+        return 0
+
+    updated_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    for theme, out in (("dark", dark_path), ("light", light_path)):
+        out.write_text(render_svg(metrics, theme, updated_utc, digest), encoding="utf-8")
+        print(f"Wrote {out} (hash={digest[:12]})")
 
     print("Metrics:", json.dumps(metrics))
     return 0
