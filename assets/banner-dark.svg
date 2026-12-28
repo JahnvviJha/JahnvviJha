@@ -126,23 +126,21 @@
     <!-- Left Editorial Content -->
     <g transform="translate(64, 58)">
       <!-- Eyebrow pill -->
-      <rect x="0" y="0" width="256" height="28" rx="14" fill="#1E293B" fill-opacity="0.72" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1"/>
+      <rect x="0" y="0" width="196" height="28" rx="14" fill="#1E293B" fill-opacity="0.72" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1"/>
       <circle cx="16" cy="14" r="4" fill="#A78BFA" class="pulse"/>
-      <text x="29" y="18" fill="#C7D2FE" font-size="11.5" font-weight="500" letter-spacing="1.4" class="mono">EX-DRDO INTERN · CSE '27</text>
+      <text x="29" y="18" fill="#C7D2FE" font-size="11.5" font-weight="500" letter-spacing="1.4" class="mono">SOFTWARE ENGINEER</text>
 
       <!-- Main Name -->
       <text x="0" y="96" fill="url(#name-grad)" font-size="60" font-weight="700" letter-spacing="-1.2" class="sans">Jahnvvi Jha</text>
 
       <!-- Role Line -->
-      <text x="2" y="132" fill="#A5B4FC" font-size="18.5" font-weight="500" letter-spacing="0.2" class="sans">Software Engineer  ·  Backend, Systems &amp; Applied AI</text>
+      <text x="2" y="134" fill="#A5B4FC" font-size="19.5" font-weight="500" letter-spacing="0.2" class="sans">Backend, Systems &amp; Applied AI</text>
 
       <!-- Concise Positioning -->
-      <text x="2" y="168" fill="#94A3B8" font-size="14.5" font-weight="400" class="sans">Backend-focused engineering · Full-stack delivery.</text>
-      <text x="2" y="191" fill="#8294AC" font-size="13.5" font-weight="400" class="mono">Advancing in distributed systems, system design &amp; cloud-native</text>
+      <text x="2" y="170" fill="#94A3B8" font-size="14.5" font-weight="400" class="sans">Building reliable APIs and full-stack software; exploring distributed systems &amp; LLMs.</text>
 
       <!-- Bottom accent hairline -->
-      <rect x="2" y="213" width="160" height="2" rx="1" fill="url(#accent-line)"/>
-      <text x="176" y="218" fill="#8294AC" font-size="11.5" letter-spacing="1.0" class="mono">OPEN TO SDE · BACKEND · FULL-STACK · APPLIED AI ROLES</text>
+      <rect x="2" y="202" width="180" height="2" rx="1" fill="url(#accent-line)"/>
     </g>
   </g>
 </svg>
