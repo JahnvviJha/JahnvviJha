@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-  <img alt="Jahnvvi Jha — Software Engineer · Backend, Systems & Cloud-Native" src="./assets/banner-dark.svg" width="100%" />
+  <img alt="Jahnvvi Jha — Software Engineer · Backend, Systems & Applied AI" src="./assets/banner-dark.svg" width="100%" />
 </picture>
 
 <p>
@@ -36,7 +36,7 @@ My primary direction is **backend engineering, distributed systems, system desig
 <p>
   <a href="https://crewflow-five.vercel.app/"><img src="https://img.shields.io/badge/Live_App-crewflow--five.vercel.app-4F46E5?style=flat-square&logo=vercel&logoColor=white" alt="Live App" /></a>
   <a href="https://crewflow-api.onrender.com/api/docs/"><img src="https://img.shields.io/badge/Swagger_UI-32_OpenAPI_Ops-6366F1?style=flat-square&logo=swagger&logoColor=white" alt="API Docs" /></a>
-  <a href="https://github.com/JahnvviJha/crewflow"><img src="https://img.shields.io/badge/Tests-63_Passing_(node%3Atest)-312E81?style=flat-square&logo=nodedotjs&logoColor=white" alt="Backend Tests" /></a>
+  <a href="https://github.com/JahnvviJha/crewflow/tree/main/backend/tests"><img src="https://img.shields.io/badge/Tests-63_Passing_(node%3Atest)-312E81?style=flat-square&logo=nodedotjs&logoColor=white" alt="Backend Tests" /></a>
 </p>
 
 <picture>
@@ -107,7 +107,8 @@ My primary direction is **backend engineering, distributed systems, system desig
 | :--- | :--- |
 | **Languages & Web Fundamentals** | `JavaScript (ES6+)` · `Python` · `Java` · `HTML5` · `CSS3` |
 | **Backend & APIs** | `Node.js` · `Express 5` · `REST APIs` · `JWT & RBAC` · `OpenAPI / Swagger` · `Flask` |
-| **Data & Prior Internship Tools** | `MongoDB` · `Mongoose` · `NumPy` · `OpenCV` · `AprilTag / solvePnP` |
+| **Databases** | `MongoDB` · `Mongoose` |
+| **Libraries & Prior Internship Tools** | `NumPy` · `OpenCV` · `AprilTag / solvePnP` |
 | **Frontend** | `React 19` · `Vite` · `Tailwind CSS v4` · `Redux Toolkit` · `TanStack Query` · `React Router` |
 | **Testing & Tooling** | `node:test` · `Supertest` · `Puppeteer Core` · `Git & GitHub` · `Postman` · `Vercel` · `Render` |
 
@@ -115,10 +116,10 @@ My primary direction is **backend engineering, distributed systems, system desig
 
 ### Learning & Engineering Direction
 
-*Active study and planned learning — separate from the demonstrated skills above, not yet claimed as production experience.*
+*Active and planned learning — separate from the demonstrated skills above, not yet claimed as production experience.*
 
-- **Backend, Distributed Systems & Cloud-Native:** `PostgreSQL & SQL` (relational modeling, ACID transactions, indexing), `Redis` (caching & rate limiting), backend `TypeScript`, `Docker`, CI/CD automation, system design, and core CS / solo `DSA (Java)`.
-- **Applied AI & LLM Engineering:** Modern AI-powered software development via DataCamp's *Associate AI Engineer for Developers* track *(planned / early progress)* and self-study — covering `OpenAI API`, prompt engineering, `Hugging Face`, `embeddings` & vector databases (`Pinecone`), `RAG`, tool calling, `AI agents`, `LangChain`, `LangGraph`, `MCP`, AI evaluation, and deployment (`LLMOps`).
+- **Backend, Distributed Systems & Cloud-Native:** Advancing in relational databases (`PostgreSQL & SQL`), caching and rate limiting (`Redis`), backend `TypeScript`, `Docker`, CI/CD, system design, and core CS / solo `DSA (Java)`.
+- **Applied AI Engineering:** Modern AI-powered software development — LLMs, retrieval-augmented generation (`RAG`), vector databases, tool calling, AI agents, evaluation, and deployment (`LLMOps`) via planned coursework and project-based study.
 
 ---
 
