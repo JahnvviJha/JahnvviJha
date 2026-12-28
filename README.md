@@ -9,8 +9,7 @@
 <p>
   <a href="https://www.linkedin.com/in/jahnvvijha/">LinkedIn</a> &nbsp;·&nbsp;
   <a href="mailto:jahnvijha24@gmail.com">Email</a> &nbsp;·&nbsp;
-  <a href="https://leetcode.com/u/JahnvviJha/">LeetCode</a> &nbsp;·&nbsp;
-  <a href="https://crewflow-five.vercel.app/">CrewFlow ↗</a>
+  <a href="https://leetcode.com/u/JahnvviJha/">LeetCode</a>
 </p>
 
 </div>
@@ -34,7 +33,7 @@ Employee and task management platform with Kanban workflows, RBAC, HTTP-only JWT
 
 | Project | What it is | Links |
 | :--- | :--- | :--- |
-| **[Authentication_Product_CRUD_apis](https://github.com/JahnvviJha/Authentication_Product_CRUD_apis)** | Dual-token JWT auth & product CRUD API (`Express 5` · `MongoDB` · `React`) | [Demo ↗](https://authentication-product-crud-apis.vercel.app) |
+| **[AuthCapi](https://github.com/JahnvviJha/Authentication_Product_CRUD_apis)** | Dual-token JWT auth & product CRUD API (`Express 5` · `MongoDB` · `React`) | [Demo ↗](https://authentication-product-crud-apis.vercel.app) |
 | **[kanban-task-board](https://github.com/JahnvviJha/kanban-task-board)** | Responsive Kanban board with DnD, quick-move & 23 logic tests (`React 19`) | [Demo ↗](https://kanban-task-board-ruddy.vercel.app) |
 | **[practice-tracker](https://github.com/JahnvviJha/practice-tracker)** | DSA & interview prep tracker with 18 logic checks & browser assertions (`React 19`) | [Demo ↗](https://practice-tracker-swart.vercel.app) |
 | **[polynomial-api](https://github.com/JahnvviJha/polynomial-api)** | Polynomial equation solver REST API (`Python` · `Flask` · `NumPy`) | [Source ↗](https://github.com/JahnvviJha/polynomial-api) |
@@ -50,7 +49,7 @@ Employee and task management platform with Kanban workflows, RBAC, HTTP-only JWT
 
 <sub>Active study and planned learning — separate from shipped work above.</sub>
 
-Backend & distributed systems · Cloud-native engineering (`PostgreSQL`, `Redis`, `TypeScript`, `Docker`) · `LLMs` · `Hugging Face` · `RAG` · AI agents · `MCP` · `LangChain` · `LangGraph`
+Backend & distributed systems · System design · Cloud-native engineering (`PostgreSQL`, `Redis`, `TypeScript`, `Docker`) · `LLMs` · `Hugging Face` · `RAG` · AI agents · `MCP` · `LangChain` · `LangGraph` · AI evaluation
 
 <details>
 <summary><strong>Activity &amp; Languages</strong> — auto-updated from public project repos</summary>
