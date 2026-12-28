@@ -51,7 +51,7 @@ Employee and task management platform with Kanban workflows, RBAC, HTTP-only JWT
 
 Backend & distributed systems · System design · Cloud-native engineering (`PostgreSQL`, `Redis`, `TypeScript`, `Docker`) · `LLMs` · `Hugging Face` · `RAG` · AI agents · `MCP` · `LangChain` · `LangGraph` · AI evaluation
 
-<details>
+<details open>
 <summary><strong>Activity &amp; Languages</strong> — auto-updated from public project repos</summary>
 
 <br />
